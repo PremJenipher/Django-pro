@@ -1,0 +1,113 @@
+    {% extends 'base.html' %}
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ {% block styles %}
+<style>
+   
+h4{
+    background: linear-gradient(to right,rgb(128, 211, 128),rgb(54, 235, 54));
+    padding: 10px;
+    border-radius: 20px 40px;
+    right: 20px;
+    margin: 4px;
+}
+.p{
+    padding: 10px;
+    border: 1px solid green;
+    border-radius: 12px ;
+    margin-top: 15px;
+}
+.para{
+    border: 1px solid green;
+    border-radius: 12px 21px;
+}
+.form{
+    padding: 40px;
+    gap: 10px;
+}
+.img{
+    text-align: center;
+    padding: 30px;
+    margin-left: 30%;
+    
+}
+.img:hover{
+    border-radius: 25px 400px;
+    box-shadow: 2px 4px;
+    color: rgb(160, 243, 92);
+}
+body{
+  background: linear-gradient(to right,rgb(189, 240, 189),rgb(194, 247, 194));
+}
+</style>
+{% endblock %}
+</head>
+<body>
+
+{% block content %}
+<div class=" my-5">
+  <h2 class=" contact  text-center mb-4">Contact Us</h2>
+
+  <div class="row">
+    <!-- Contact Info -->
+    <div class="para col-md-6">
+      <h4>Get in Touch</h4>
+      <p class="p"><strong>Address:</strong> 456 street, kp Road, Tamilnadu, India</p>
+      <p class="p"><strong>Phone:</strong> +91 6976549308</p>
+      <p class="p"><strong>Email:</strong> mect730@gmail.com</p>
+      <p class="p"><strong>Working Hours:</strong> Mon–Sat, 9:00 AM – 6:00 PM</p>
+    </div>
+ 
+
+    {% if success %}
+  <div class="alert alert-success" role="alert">
+    ✅ Your message has been sent successfully!
+  </div>
+{% endif %}
+
+    <!-- Contact Form -->
+    <div  class=" form col-md-6">
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="name" class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Your Email</label>
+          <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <label for="subject">Subject</label>
+<input type="text" id="subject" name="subject" class="form-control" required>
+
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Send Message</button>
+      </form>
+    </div>
+  </div>
+      
+<div>
+    <img class="img" src="https://img.freepik.com/premium-photo/green-field-background-perfect-agriculture-outdoor-adventure-promotions-concept-agriculture-outdoor-adventure-green-field-promotions_918839-303663.jpg" alt="">
+</div>
+
+
+
+
+
+  <!-- Optional Map -->
+ 
+</div>
+{% endblock %}
+
+</body>
+</html>
